@@ -19,6 +19,7 @@ import { useEffect, useState } from "react";
 import ListPane from "./ListPane";
 import JsonView from "./JsonView";
 import { remoteTextDefinition, remoteButtonDefinition, remoteStackDefinition, remoteImageDefinition, UIResourceRenderer, basicComponentLibrary } from "@mcp-ui/client";
+import { useCallToolFromPostMessage } from "@/lib/hooks/useCallToolFromPostMessage";
 
 const ToolsTab = ({
   tools,
@@ -52,6 +53,8 @@ const ToolsTab = ({
     ]);
     setParams(Object.fromEntries(params));
   }, [selectedTool]);
+
+  useCallToolFromPostMessage(true, callTool);
 
   const renderToolResult = () => {
     if (!toolResult) return null;
